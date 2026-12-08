@@ -1,191 +1,111 @@
 # Customer Churn Prediction & Retention Intelligence Platform
 
-**An End-to-End Machine Learning Solution for Customer Retention**
+An end-to-end machine learning project that predicts which subscription customers are likely to leave, and explores why.
+Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**, AI & Data Science track.
 
-## Project Overview
-
-Customer churn is a critical challenge for subscription-based businesses, as customer attrition can negatively affect revenue, customer lifetime value, and long-term business sustainability.
-
-The **Customer Churn Prediction & Retention Intelligence Platform** aims to develop an end-to-end machine learning solution that identifies customers who are at high risk of leaving a service. By combining predictive modeling with interpretable insights, the platform is designed to support data-driven decision-making and help retention teams prioritize proactive customer retention strategies.
-
-The project covers the complete machine learning workflow, from exploratory data analysis and data preprocessing to model development, evaluation, experiment tracking, and final model selection.
-
-## Project Objectives
-
-- Develop a reliable classification model to predict customer churn.
-- Identify customer characteristics and behavioral patterns associated with churn.
-- Perform systematic data exploration and preprocessing.
-- Engineer relevant features to improve predictive performance.
-- Compare multiple machine learning algorithms using consistent evaluation criteria.
-- Investigate class imbalance and its potential impact on model performance.
-- Apply feature selection and evaluate dimensionality reduction techniques where appropriate.
-- Analyze model generalization, including potential overfitting and underfitting.
-- Track experiments and model evaluation results using MLflow.
-- Provide interpretable insights that can support customer retention decisions.
-
-## Technical Scope
-
-### 1. Exploratory Data Analysis (EDA)
-
-Conduct a structured analysis of the dataset to understand its characteristics, distributions, and relationships.
-
-Key activities include:
-- Examining dataset dimensions, feature types, and statistical summaries.
-- Identifying missing values, duplicate records, and inconsistent entries.
-- Analyzing the distribution of the target variable.
-- Investigating relationships between customer attributes and churn.
-- Visualizing relevant patterns, correlations, and potential outliers.
-
-**Tools:** Pandas, Matplotlib, Seaborn.
-
-### 2. Data Preprocessing
-
-Prepare the dataset for machine learning through appropriate preprocessing techniques.
-
-- Handle missing and inconsistent values.
-- Remove duplicate records where appropriate.
-- Encode categorical variables.
-- Scale numerical features when required by the selected algorithm.
-- Separate features from the target variable.
-- Establish appropriate training and evaluation datasets while preventing data leakage.
-
-### 3. Feature Engineering
-
-Develop meaningful features that may improve the model's ability to distinguish between customers who churn and those who remain.
-
-Feature engineering will be guided by the available dataset, domain relevance, and exploratory findings. Candidate features may include customer tenure, service usage patterns, payment behavior, and customer engagement indicators, where the necessary source variables are available.
-
-### 4. Machine Learning Models
-
-The following classification algorithms will be implemented and compared:
-
-| Algorithm | Purpose |
-|---|---|
-| Logistic Regression | Establish a baseline classification model and provide interpretable coefficients. |
-| Decision Tree | Capture nonlinear relationships and rule-based decision patterns. |
-| K-Nearest Neighbors (KNN) | Evaluate predictions based on similarity between customer records. |
-| Support Vector Machine (SVM) | Explore classification using decision boundaries in feature space. |
-| Gradient Boosting | Evaluate an ensemble-based approach for capturing complex predictive patterns. |
-
-Model-specific preprocessing requirements will be handled through appropriate pipelines to support fair comparisons and reduce data leakage.
-
-### 5. Model Evaluation
-
-Models will be evaluated using multiple classification metrics:
-
-- **Accuracy:** Overall proportion of correctly classified observations.
-- **Precision:** Proportion of predicted churn cases that are actual churn cases.
-- **Recall:** Proportion of actual churn cases correctly identified by the model.
-- **F1-score:** Harmonic mean of precision and recall.
-
-Particular attention will be given to recall and precision for the churn class, since failing to identify at-risk customers and incorrectly flagging customers can have different operational costs.
-
-Additional evaluation activities include:
-- Confusion matrix analysis.
-- Comparative metric visualizations.
-- Training versus validation performance analysis.
-- Assessment of class imbalance and suitable mitigation techniques.
-- Selection of an appropriate classification threshold where justified by business requirements.
-
-The final model will be selected based on evaluation results, generalization performance, and the intended customer retention use case rather than accuracy alone.
-
-### 6. Feature Selection and Dimensionality Reduction
-
-Feature selection techniques will be investigated to identify relevant predictors, reduce unnecessary complexity, and support model interpretability.
-
-Principal Component Analysis (PCA) will be explored where appropriate, particularly when dimensionality reduction may improve computational efficiency or model performance.
-
-Because PCA transforms the original features into new components, its potential benefits will be assessed alongside the loss of direct feature interpretability.
-
-### 7. Experiment Tracking with MLflow
-
-MLflow will be used to organize and track machine learning experiments.
-
-The experiment tracking workflow is intended to record:
-- Model configurations and hyperparameters.
-- Evaluation metrics.
-- Relevant preprocessing and feature engineering choices.
-- Comparisons between candidate models.
-- Selected model artifacts and associated metadata.
-
-This approach supports reproducibility, transparent model comparison, and systematic model selection.
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Data Manipulation | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Experiment Tracking | MLflow |
-| Model Evaluation | Scikit-learn Metrics |
-| Development Environment | Jupyter Notebook / Python Scripts |
-| Version Control | GitHub |
-| Optional Deployment | Microsoft Azure Machine Learning |
-
-The final technology configuration may be refined according to the dataset, implementation requirements, and deployment environment.
-
-## Expected Deliverables
-
-The project is structured to produce the following deliverables:
-
-1. A complete Python-based machine learning project.
-2. An exploratory data analysis report.
-3. A reusable data preprocessing and feature engineering pipeline.
-4. Multiple trained classification models.
-5. A comparative model evaluation report.
-6. Visualizations of model performance and relevant evaluation metrics.
-7. An MLflow experiment history.
-8. A selected final model and its associated artifacts.
-9. Technical documentation and project setup instructions.
-10. A README and a system architecture/workflow diagram.
-
-## Project Workflow
-
-The proposed workflow follows a structured machine learning lifecycle:
-
-**Data Understanding → Data Cleaning → Exploratory Data Analysis → Feature Engineering → Data Preprocessing → Model Training → Model Evaluation → Model Comparison → Experiment Tracking → Final Model Selection**
-
-The selected model may subsequently be integrated into a prediction service, subject to deployment requirements and validation results.
-
-## Optional Extension: Azure Machine Learning Deployment
-
-As an optional extension, the selected model may be deployed through Microsoft Azure Machine Learning as a prediction endpoint.
-
-The proposed deployment stage may include:
-- Registering the selected model.
-- Preparing the inference environment.
-- Deploying the model to an endpoint.
-- Validating predictions through endpoint requests.
-- Documenting the deployment process and operational requirements.
-
-This extension is subject to implementation, available resources, and cloud service requirements. It is not considered completed unless the endpoint is successfully deployed and tested.
-
-## Responsible Use and Limitations
-
-Customer churn predictions are intended to support decision-making rather than replace human judgment.
-
-Model performance depends on the quality, representativeness, and relevance of the available data. Predictive associations should not automatically be interpreted as causal relationships.
-
-The implementation should consider data privacy, appropriate access controls, potential model bias, and the consequences of false-positive and false-negative predictions. Any production deployment should include suitable validation, monitoring, and periodic reassessment.
-
-## Repository Structure
-
-The repository is intended to follow a modular structure that separates data analysis, preprocessing, model development, evaluation, and deployment components.
-
-The final directory structure will be documented as implementation progresses. Dataset files, trained artifacts, and experiment outputs will be managed according to repository size constraints and data-sharing permissions.
-
-## Project Status
-
-**Status:** In Development
-
-The repository will document the implementation, experiments, evaluation results, and final model as these components are completed. No model performance figures or deployment outcomes are claimed in advance.
-
-## Acknowledgment
-
-This project is developed as a machine learning initiative focused on applying data science techniques to customer churn prediction and retention intelligence.
+[Documentation](docs/Churn_Project_Document.pdf) · [Presentation](docs/Customer_Churn_DEPI_Presentation_Updated.pptx) · [Roadmap](docs/Customer_Churn_DEPI_Roadmap_Slide.pdf)
 
 ---
 
-**Keywords:** Customer Churn Prediction, Machine Learning, Classification, Customer Retention, Feature Engineering, Model Evaluation, Explainable Insights, MLflow, Python, Scikit-learn, Azure Machine Learning.
+## The Problem
+
+A subscription-based company wants to identify customers at high risk of leaving, so its retention team can act early. This is hard to do manually:
+
+- Churning customers are difficult to spot in a large customer base.
+- Retention teams have limited capacity and must focus on the highest risk.
+- Churn data is often imbalanced.
+- Knowing *who* will leave is not enough; the company also needs to know *why*.
+
+## The Solution
+
+A classification pipeline that covers data cleaning, feature engineering, model comparison and experiment tracking, with a web dashboard planned to present results and predictions.
+
+```mermaid
+flowchart LR
+    A[EDA & Cleaning] --> B[Feature Engineering] --> C[Model Training] --> D[Evaluation] --> E[MLflow Tracking] --> F[Web Dashboard]
+```
+
+## What We Did
+
+### 1. EDA & Data Cleaning
+- Data: 440,832 training records and 64,374 test records.
+- Removed one empty row; found no duplicates and no IQR outliers.
+- Training churn rate is 56.71%, test churn rate is 47.37%.
+
+| Finding (training data) | Evidence |
+|---|---|
+| Monthly contracts are the highest risk | 100% churn, vs. about 46% for annual and quarterly |
+| Support calls matter | Correlation +0.57; 100% churn above 5 calls |
+| Late payment matters | 100% churn above 20 days of delay |
+| Higher spend goes with lower churn | Correlation −0.43 |
+
+> These are associations, not causes. Groups with 100% churn are unusual and may reflect how the dataset was generated.
+
+### 2. Preprocessing & Feature Engineering
+- Built one reusable, leak-free scikit-learn pipeline ([`preprocessing.py`](notebooks/preprocessing.py)).
+- Added 8 behavioral features, such as spend per month, support calls per month and a monthly-contract flag.
+- Handled imputation, scaling and encoding per model type, with optional feature selection and PCA.
+
+### 3. Modeling
+Trained and tuned Logistic Regression, Decision Tree, Gradient Boosting, KNN and SVM.
+
+### 4. Experiment Tracking
+Logged the five models with MLflow.
+
+![MLflow screenshot 1](mlflow/1.PNG)
+![MLflow screenshot 2](mlflow/2.PNG)
+
+## Results (provided test set)
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---|---|---|---|---|
+| **KNN** | **0.575** | **0.527** | 0.989 | **0.688** | **0.715** |
+| Logistic Regression | 0.569 | 0.524 | 0.993 | 0.686 | 0.678 |
+| SVM | 0.518 | 0.495 | 0.996 | 0.662 | 0.607 |
+| Decision Tree | 0.504 | 0.489 | 0.998 | 0.656 | 0.529 |
+| Gradient Boosting | 0.503 | 0.488 | **0.999** | 0.656 | 0.670 |
+
+KNN scored highest on accuracy, F1 and ROC-AUC among the five models.
+
+### Limitations
+- Performance on the training data is far higher (accuracy 0.90–0.999) than on the test set, so the models do not generalize well yet.
+- High recall with precision near 0.5 means most customers are flagged as churners.
+- The train and test sets differ in distribution.
+- Without the behavioral features, Logistic Regression reached a higher test ROC-AUC (0.767 vs. 0.678).
+
+## Team
+
+| Member | Contribution |
+|---|---|
+| **Mariam Farahat** | EDA & data cleaning |
+| **Ahmed Gamal** | Preprocessing & feature engineering |
+| **Abd El Rahman Karkar** | Logistic Regression, Decision Tree, Gradient Boosting, MLflow |
+| **Hasnaa Mohamed** | KNN, SVM, model evaluation & comparison |
+| **Mohamed Othman** | Web dashboard |
+
+## Repository Structure
+
+```text
+├── docs/         # Documentation, presentation, roadmap
+├── mlflow/       # MLflow database and screenshots
+├── models/       # Saved models
+├── notebooks/    # EDA, feature engineering, modeling, tracking
+└── README.md
+```
+
+## How to Run
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn==1.6.1 joblib mlflow jupyter
+```
+
+1. Place the data files in `notebooks/data/`:
+   - `customer_churn_dataset-training-master.csv` and `customer_churn_dataset-testing-master.csv`
+   - `train_cleaned.csv` and `test_cleaned.csv` (cleaned versions)
+2. Run the notebooks in this order: `preprocessing` → `Feature_engineering` → `Modeling` → `Modeling2` → `mlflow`.
+3. To browse the experiments: `mlflow ui --backend-store-uri sqlite:///mlflow/mlflow.db`
+
+## Next Steps
+- Improve generalization and choose the final model.
+- Add the web dashboard to the repository.
+- Optional: deploy the model as an Azure Machine Learning endpoint.
