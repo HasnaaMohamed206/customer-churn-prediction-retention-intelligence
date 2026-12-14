@@ -96,7 +96,7 @@ Shared by the whole team: problem definition, project integration, documentation
 | File | Description |
 |---|---|
 | [`Churn_Project_Document.pdf`](docs/Churn_Project_Document.pdf) | Full project documentation: problem statement, objective, workflow, team roles and deliverables |
-| [`Customer_Churn_DEPI_Presentation_Updated.pptx`](docs/Customer_Churn_DEPI_Presentation_Updated.pptx) | Project presentation, step by step |
+| [`Customer_Churn_DEPI_Presentation_Updated.pptx`](docs/Customer_Churn_Presentation.pptx) | Project presentation, step by step |
 | [`Customer Churn Roadmap.jpg`](docs/Customer%20Churn%20Roadmap.jpg) | One-page roadmap with workflow, model results and outcomes |
 
 ## Repository Structure
