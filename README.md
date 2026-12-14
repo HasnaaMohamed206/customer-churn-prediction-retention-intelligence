@@ -1,111 +1,125 @@
 # Customer Churn Prediction & Retention Intelligence Platform
 
-An end-to-end machine learning project that predicts which subscription customers are likely to leave, and explores why.
+An end-to-end machine learning solution that identifies customers at risk of leaving and helps explain the factors behind churn.
 Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**, AI & Data Science track.
 
-[Documentation](docs/Churn_Project_Document.pdf) · [Presentation](docs/Customer_Churn_DEPI_Presentation_Updated.pptx) · [Roadmap](docs/Customer_Churn_DEPI_Roadmap_Slide.pdf)
+[Project Documentation](docs/Churn_Project_Document.pdf) · [Presentation](docs/Customer_Churn_DEPI_Presentation_Updated.pptx) · [Roadmap](docs/Customer%20Churn%20Roadmap.jpg)
+
+![Project Roadmap](docs/Customer%20Churn%20Roadmap.jpg)
 
 ---
 
 ## The Problem
 
-A subscription-based company wants to identify customers at high risk of leaving, so its retention team can act early. This is hard to do manually:
+A subscription-based company wants to identify customers at high risk of leaving, so its retention team can prioritize proactive interventions. Doing this manually is hard:
 
 - Churning customers are difficult to spot in a large customer base.
-- Retention teams have limited capacity and must focus on the highest risk.
-- Churn data is often imbalanced.
-- Knowing *who* will leave is not enough; the company also needs to know *why*.
+- Retention teams have limited capacity and must focus on the customers at highest risk.
+- Churn data is often imbalanced, since customers who leave are usually fewer than those who stay.
+- Knowing *who* will leave is not enough; the company also needs to understand *why*.
+
+## Objective
+
+Build an end-to-end classification solution that predicts customer churn and provides interpretable insights into the factors associated with it, with documented experiments and a final model presented through a web dashboard.
 
 ## The Solution
 
-A classification pipeline that covers data cleaning, feature engineering, model comparison and experiment tracking, with a web dashboard planned to present results and predictions.
-
 ```mermaid
 flowchart LR
-    A[EDA & Cleaning] --> B[Feature Engineering] --> C[Model Training] --> D[Evaluation] --> E[MLflow Tracking] --> F[Web Dashboard]
+    A[Problem Definition] --> B[EDA & Cleaning] --> C[Preprocessing & Feature Engineering] --> D[Model Training] --> E[Evaluation] --> F[Experiment Tracking] --> G[Dashboard & Delivery]
 ```
 
-## What We Did
+| # | Stage | What happens |
+|---|---|---|
+| 1 | Problem definition | Predict churn risk, explain the factors, deliver a usable solution |
+| 2 | EDA & cleaning | Dataset review, missing values and duplicates, EDA report |
+| 3 | Preprocessing | Categorical encoding, scaling, customer-behavior features, class imbalance analysis, feature selection and PCA where appropriate |
+| 4 | Model training | Logistic Regression, Naive Bayes, KNN, Decision Tree, Random Forest |
+| 5 | Evaluation | Precision, Recall, F1-score and Accuracy, plus overfitting and underfitting checks |
+| 6 | Experiment tracking | Log every run in MLflow, compare runs, preserve the final model |
+| 7 | Dashboard & delivery | Web dashboard with churn-risk predictions, documentation and README |
 
-### 1. EDA & Data Cleaning
-- Data: 440,832 training records and 64,374 test records.
-- Removed one empty row; found no duplicates and no IQR outliers.
-- Training churn rate is 56.71%, test churn rate is 47.37%.
+**Tech stack:** Pandas, Matplotlib, Seaborn, scikit-learn, MLflow.
 
-| Finding (training data) | Evidence |
-|---|---|
-| Monthly contracts are the highest risk | 100% churn, vs. about 46% for annual and quarterly |
-| Support calls matter | Correlation +0.57; 100% churn above 5 calls |
-| Late payment matters | 100% churn above 20 days of delay |
-| Higher spend goes with lower churn | Correlation −0.43 |
+## Model Results
 
-> These are associations, not causes. Groups with 100% churn are unusual and may reflect how the dataset was generated.
+Five candidate models were trained and compared on the same data:
 
-### 2. Preprocessing & Feature Engineering
-- Built one reusable, leak-free scikit-learn pipeline ([`preprocessing.py`](notebooks/preprocessing.py)).
-- Added 8 behavioral features, such as spend per month, support calls per month and a monthly-contract flag.
-- Handled imputation, scaling and encoding per model type, with optional feature selection and PCA.
-
-### 3. Modeling
-Trained and tuned Logistic Regression, Decision Tree, Gradient Boosting, KNN and SVM.
-
-### 4. Experiment Tracking
-Logged the five models with MLflow.
-
-![MLflow screenshot 1](mlflow/1.PNG)
-![MLflow screenshot 2](mlflow/2.PNG)
-
-## Results (provided test set)
-
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+| Model | Accuracy | Precision | Recall | F1-score | Rank |
 |---|---|---|---|---|---|
-| **KNN** | **0.575** | **0.527** | 0.989 | **0.688** | **0.715** |
-| Logistic Regression | 0.569 | 0.524 | 0.993 | 0.686 | 0.678 |
-| SVM | 0.518 | 0.495 | 0.996 | 0.662 | 0.607 |
-| Decision Tree | 0.504 | 0.489 | 0.998 | 0.656 | 0.529 |
-| Gradient Boosting | 0.503 | 0.488 | **0.999** | 0.656 | 0.670 |
+| **Random Forest** ⭐ Best | **0.94** | 0.90 | **1.00** | **0.95** | **#1** |
+| KNN | 0.89 | 0.90 | 0.90 | 0.90 | #2 |
+| Naive Bayes | 0.87 | 0.90 | 0.85 | 0.88 | #3 |
+| Decision Tree | 0.87 | 0.90 | 0.86 | 0.88 | #3 |
+| Logistic Regression | 0.83 | 0.87 | 0.81 | 0.84 | #5 |
 
-KNN scored highest on accuracy, F1 and ROC-AUC among the five models.
+**Key takeaways**
 
-### Limitations
-- Performance on the training data is far higher (accuracy 0.90–0.999) than on the test set, so the models do not generalize well yet.
-- High recall with precision near 0.5 means most customers are flagged as churners.
-- The train and test sets differ in distribution.
-- Without the behavioral features, Logistic Regression reached a higher test ROC-AUC (0.767 vs. 0.678).
+- **Random Forest** is the best model on every metric: Accuracy 0.94, F1 0.95, Recall 1.00.
+- **KNN** is the runner-up with Accuracy 0.89 and F1 0.90.
+- **Logistic Regression** has the lowest scores: Accuracy 0.83, F1 0.84.
+
+## Experiment Tracking with MLflow
+
+Every model, and its tuned version, was logged as a run in the `Customer-Churn-Prediction` experiment, so results can be compared side by side. The final Random Forest pipeline is registered as `CustomerChurnModel`.
+
+**All logged runs**
+
+![MLflow runs](mlflow/models.PNG)
+
+**Registered final model**
+
+![MLflow best model](mlflow/best%20model.PNG)
+
+To browse the experiments locally:
+
+```bash
+mlflow ui
+```
 
 ## Team
 
-| Member | Contribution |
+Work is divided by specialty, so each member owns a clear part of the pipeline. Data flows from cleaning, to preprocessing and feature engineering, to model training and evaluation, and finally to the dashboard.
+
+| Member | Responsibility |
 |---|---|
-| **Mariam Farahat** | EDA & data cleaning |
-| **Ahmed Gamal** | Preprocessing & feature engineering |
-| **Abd El Rahman Karkar** | Logistic Regression, Decision Tree, Gradient Boosting, MLflow |
-| **Hasnaa Mohamed** | KNN, SVM, model evaluation & comparison |
-| **Mohamed Othman** | Web dashboard |
+| **Mariam Farahat** | EDA & Data Cleaning |
+| **Ahmed Gamal** | Preprocessing & Feature Engineering |
+| **Abd El Rahman Karkar** | Logistic Regression, Decision Tree & Gradient Boosting, MLflow |
+| **Hasnaa Mohamed** | KNN, SVM, Random Forest, Model Evaluation & Comparison |
+| **Mohamed Othman** | Web Dashboard |
+
+Shared by the whole team: problem definition, project integration, documentation and final delivery.
+
+## Documentation
+
+| File | Description |
+|---|---|
+| [`Churn_Project_Document.pdf`](docs/Churn_Project_Document.pdf) | Full project documentation: problem statement, objective, workflow, team roles and deliverables |
+| [`Customer_Churn_DEPI_Presentation_Updated.pptx`](docs/Customer_Churn_DEPI_Presentation_Updated.pptx) | Project presentation, step by step |
+| [`Customer Churn Roadmap.jpg`](docs/Customer%20Churn%20Roadmap.jpg) | One-page roadmap with workflow, model results and outcomes |
 
 ## Repository Structure
 
 ```text
-├── docs/         # Documentation, presentation, roadmap
-├── mlflow/       # MLflow database and screenshots
-├── models/       # Saved models
-├── notebooks/    # EDA, feature engineering, modeling, tracking
+├── customer-churn-prediction-94-random-forest.ipynb   # Main notebook
+├── docs/      # Documentation, presentation, roadmap
+├── mlflow/    # MLflow screenshots
+├── models/    # Saved trained models and tuned parameters
 └── README.md
 ```
 
 ## How to Run
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn==1.6.1 joblib mlflow jupyter
+pip install pandas numpy matplotlib seaborn scikit-learn joblib mlflow jupyter
+jupyter notebook customer-churn-prediction-94-random-forest.ipynb
 ```
 
-1. Place the data files in `notebooks/data/`:
-   - `customer_churn_dataset-training-master.csv` and `customer_churn_dataset-testing-master.csv`
-   - `train_cleaned.csv` and `test_cleaned.csv` (cleaned versions)
-2. Run the notebooks in this order: `preprocessing` → `Feature_engineering` → `Modeling` → `Modeling2` → `mlflow`.
-3. To browse the experiments: `mlflow ui --backend-store-uri sqlite:///mlflow/mlflow.db`
+## Project Outcomes
 
-## Next Steps
-- Improve generalization and choose the final model.
-- Add the web dashboard to the repository.
-- Optional: deploy the model as an Azure Machine Learning endpoint.
+Cleaned dataset · EDA report · Preprocessing workflow · Trained models · Comparison report · Visualizations · MLflow history · Web dashboard · README
+
+## Optional Extension
+
+Deploy the final model as a prediction endpoint through Azure Machine Learning.
